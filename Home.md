@@ -10,7 +10,7 @@ Welcome to the Object-Oriented Programming Glossary! Select a term to learn more
 
 1. [Abstract Classes and Interfaces](./Abstract-Classes-and-Interfaces)
 2. [Abstraction](./Abstraction)
-3. [Access Modifiers (Public, Private, Protected)](./Access-Modifiers)
+3. [Access Modifiers](./Access-Modifiers)
 4. [Attributes / Properties](./Attributes-Properties)
 5. [Class Variable](./Class-Variable)
 6. [Classes and Objects](./Classes-and-Objects)
