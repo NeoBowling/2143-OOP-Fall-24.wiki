@@ -1,0 +1,3 @@
+Pointers 
+Delete 
+New 
