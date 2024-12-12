@@ -1,23 +1,34 @@
 ## Definition
-#### A class is a blueprint or template for creating objects. It defines the properties (attributes) and behaviors (methods) that the objects created from the class will have.
+#### An instance variable in object-oriented programming is a variable that is associated with a specific instance of a class. Each object (instance of a class) has its own copy of instance variables, meaning their values can differ from one object to another.
 
 ## Examples
 ```
-class ClassName {
+#include <iostream>
+using namespace std;
+
+class Person {
 private:
-    // Private attributes (not directly accessible outside the class)
-    int attribute1;
+    string name;  // Instance variable
+    int age;      // Instance variable
 
 public:
-    // Constructor to initialize objects
-    ClassName(int value) {
-        attribute1 = value;
-    }
+    // Constructor
+    Person(string n, int a) : name(n), age(a) {}
 
-    // Public method to access or modify attributes
+    // Member function to display details
     void display() {
-        cout << "Attribute1: " << attribute1 << endl;
+        cout << "Name: " << name << ", Age: " << age << endl;
     }
 };
+
+int main() {
+    Person person1("Alice", 25);  // First instance
+    Person person2("Bob", 30);    // Second instance
+
+    person1.display();  // Output: Name: Alice, Age: 25
+    person2.display();  // Output: Name: Bob, Age: 30
+
+    return 0;
+}
 
 ```
