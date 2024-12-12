@@ -1,23 +1,22 @@
 ## Definition
-#### A class is a blueprint or template for creating objects. It defines the properties (attributes) and behaviors (methods) that the objects created from the class will have.
+#### Generics in programming refer to techniques for writing reusable and type-independent code. In C++, templates are the primary mechanism for implementing generics. Templates allow functions and classes to operate with generic types, enabling code reuse and type safety.
 
 ## Examples
 ```
-class ClassName {
-private:
-    // Private attributes (not directly accessible outside the class)
-    int attribute1;
+#include <iostream>
+using namespace std;
 
-public:
-    // Constructor to initialize objects
-    ClassName(int value) {
-        attribute1 = value;
-    }
+// Template function
+template <typename T>
+T add(T a, T b) {
+    return a + b;
+}
 
-    // Public method to access or modify attributes
-    void display() {
-        cout << "Attribute1: " << attribute1 << endl;
-    }
-};
+int main() {
+    cout << "Addition of integers: " << add(3, 5) << endl;       // T is int
+    cout << "Addition of doubles: " << add(2.5, 3.7) << endl;   // T is double
+    cout << "Addition of strings: " << add(string("Hello, "), string("World!")) << endl; // T is string
+    return 0;
+}
 
 ```
