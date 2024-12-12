@@ -1,23 +1,67 @@
 ## Definition
-#### A class is a blueprint or template for creating objects. It defines the properties (attributes) and behaviors (methods) that the objects created from the class will have.
+#### Composition is a design principle where a class is made up of one or more objects of other classes as its members. It represents a "has-a" relationship
+
+#### We choose composition over inheritance
+### "Has-a" Relationship:
+For example, a Car "has a" Engine.
+
+### Reusability:
+
+Classes can use existing classes as components, promoting code reuse.
+### Encapsulation:
+
+Internal details of the member objects are hidden from the outside.
+
+### Lifetime Management:
+
+The lifetime of member objects is tied to the containing object when they are created within it.
 
 ## Examples
 ```
-class ClassName {
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Engine class
+class Engine {
 private:
-    // Private attributes (not directly accessible outside the class)
-    int attribute1;
+    int horsepower;
 
 public:
-    // Constructor to initialize objects
-    ClassName(int value) {
-        attribute1 = value;
-    }
+    // Constructor
+    Engine(int hp) : horsepower(hp) {}
 
-    // Public method to access or modify attributes
-    void display() {
-        cout << "Attribute1: " << attribute1 << endl;
+    // Method to display engine details
+    void display() const {
+        cout << "Engine Horsepower: " << horsepower << endl;
     }
 };
+
+// Car class that "has a" Engine
+class Car {
+private:
+    string model;
+    Engine engine;  // Composition: Car has an Engine
+
+public:
+    // Constructor to initialize Car and Engine
+    Car(string m, int hp) : model(m), engine(hp) {}
+
+    // Method to display car details
+    void display() const {
+        cout << "Car Model: " << model << endl;
+        engine.display();  // Delegating to Engine's display method
+    }
+};
+
+int main() {
+    // Creating a Car object
+    Car car("Toyota Corolla", 130);
+
+    // Displaying car details
+    car.display();
+
+    return 0;
+}
 
 ```
