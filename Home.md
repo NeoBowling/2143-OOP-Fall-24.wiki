@@ -43,4 +43,4 @@ Welcome to the Object-Oriented Programming Glossary! Select a term to learn more
 33. [UML Diagrams and Modeling](./UML-Diagrams)
 34. [Virtual](./Virtual)
 
-Click on any term to view its definition, purpose, and code examples.
+Click on any term to view its definition and code examples.
