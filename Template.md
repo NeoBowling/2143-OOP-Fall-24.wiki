@@ -1,23 +1,31 @@
 ## Definition
-#### A class is a blueprint or template for creating objects. It defines the properties (attributes) and behaviors (methods) that the objects created from the class will have.
+#### Templates allow the creation of generic classes and functions that can operate with any data type. They enable type-independent programming, making the code more reusable and flexible. There are function templates and class templates.
+
+#### Template Specialization
+* Template specialization allows creating a custom implementation for a specific data type.
+
+### Advantages of Templates
+1. Code Reusability: Write once, use for any data type.
+2. Type Safety: Type errors are caught at compile time.
+3. Performance: No runtime overhead as templates are resolved at compile time.
 
 ## Examples
+Function Template: 
 ```
-class ClassName {
-private:
-    // Private attributes (not directly accessible outside the class)
-    int attribute1;
+#include <iostream>
+using namespace std;
 
-public:
-    // Constructor to initialize objects
-    ClassName(int value) {
-        attribute1 = value;
-    }
+template <typename T>
+T add(T a, T b) {
+    return a + b;
+}
 
-    // Public method to access or modify attributes
-    void display() {
-        cout << "Attribute1: " << attribute1 << endl;
-    }
-};
+int main() {
+    cout << "Integer addition: " << add(5, 3) << endl;
+    cout << "Double addition: " << add(2.5, 1.5) << endl;
+
+    return 0;
+}
 
 ```
+Class templates: 
