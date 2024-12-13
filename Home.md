@@ -8,6 +8,7 @@ Welcome to the 2143-OOP-Fall-24 wiki!
 
 Welcome to the Object-Oriented Programming Glossary! Select a term to learn more:
 Abstraction
+Abstract Classes
 Access Modifiers
 Attributes/Properties
 Class Variables
