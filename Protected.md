@@ -1,23 +1,40 @@
 ## Definition
-#### A class is a blueprint or template for creating objects. It defines the properties (attributes) and behaviors (methods) that the objects created from the class will have.
+#### The protected access modifier in C++ allows class members (variables or methods) to be accessible; within the class itself, by derived classes (inheritance), and it is not accessible to objects of the class (from outside the class hierarchy).
+
+- It can also be accessed by "friends"
 
 ## Examples
 ```
-class ClassName {
-private:
-    // Private attributes (not directly accessible outside the class)
-    int attribute1;
+#include <iostream>
+using namespace std;
+
+class Base {
+protected:
+    int protectedValue; // Protected member
 
 public:
-    // Constructor to initialize objects
-    ClassName(int value) {
-        attribute1 = value;
-    }
-
-    // Public method to access or modify attributes
-    void display() {
-        cout << "Attribute1: " << attribute1 << endl;
+    void setProtectedValue(int value) {
+        protectedValue = value;
     }
 };
+
+class Derived : public Base {
+public:
+    void showProtectedValue() {
+        cout << "Protected Value: " << protectedValue << endl; // Accessed in derived class
+    }
+};
+
+int main() {
+    Derived obj;
+
+    obj.setProtectedValue(42); // Accessible through Base's public method
+    obj.showProtectedValue();  // Accessing protected member from derived class
+
+    // obj.protectedValue = 10; // Error: Cannot access protected member directly
+
+    return 0;
+}
+
 
 ```
