@@ -1,23 +1,56 @@
 ## Definition
-#### A class is a blueprint or template for creating objects. It defines the properties (attributes) and behaviors (methods) that the objects created from the class will have.
+#### the private access modifier restricts access to class members (variables and methods) to within the class itself. Members declared as private cannot be accessed directly from outside the class or by derived classes
 
+**Except:** It can be accessed by "friends"
 ## Examples
 ```
-class ClassName {
+#include <iostream>
+using namespace std;
+
+class Person {
 private:
-    // Private attributes (not directly accessible outside the class)
-    int attribute1;
+    string name;   // Private member
+    int age;       // Private member
 
 public:
-    // Constructor to initialize objects
-    ClassName(int value) {
-        attribute1 = value;
+    // Setter methods
+    void setName(string personName) {
+        name = personName;
     }
 
-    // Public method to access or modify attributes
-    void display() {
-        cout << "Attribute1: " << attribute1 << endl;
+    void setAge(int personAge) {
+        if (personAge >= 0) {
+            age = personAge;
+        } else {
+            cout << "Age cannot be negative!" << endl;
+        }
+    }
+
+    // Getter methods
+    string getName() {
+        return name;
+    }
+
+    int getAge() {
+        return age;
     }
 };
+
+int main() {
+    Person person;
+
+    // Access private members via public methods
+    person.setName("Alice");
+    person.setAge(25);
+
+    cout << "Name: " << person.getName() << endl; // Output: Name: Alice
+    cout << "Age: " << person.getAge() << endl;   // Output: Age: 25
+
+    // person.name = "Bob"; // Error: 'name' is private
+    // person.age = 30;     // Error: 'age' is private
+
+    return 0;
+}
+
 
 ```
