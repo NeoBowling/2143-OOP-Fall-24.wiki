@@ -29,3 +29,27 @@ int main() {
 
 ```
 Class templates: 
+```
+#include <iostream>
+using namespace std;
+
+template <typename T>
+class Box {
+    T data;
+
+public:
+    Box(T val) : data(val) {}
+    T getData() { return data; }
+};
+
+int main() {
+    Box<int> intBox(100);
+    Box<double> doubleBox(10.5);
+
+    cout << "Integer Box: " << intBox.getData() << endl;
+    cout << "Double Box: " << doubleBox.getData() << endl;
+
+    return 0;
+}
+
+```
