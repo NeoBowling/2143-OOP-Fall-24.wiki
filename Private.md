@@ -1,5 +1,6 @@
 ## Definition
 #### the private access modifier restricts access to class members (variables and methods) to within the class itself. Members declared as private cannot be accessed directly from outside the class or by derived classes
+#### This promotes data hiding, security, and modular design
 
 **Except:** It can be accessed by "friends"
 ## Examples
