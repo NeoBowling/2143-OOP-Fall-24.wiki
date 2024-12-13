@@ -1,23 +1,29 @@
 ## Definition
-#### A class is a blueprint or template for creating objects. It defines the properties (attributes) and behaviors (methods) that the objects created from the class will have.
+#### The public access modifier allows class members (variables or methods) to be accessible from anywhere in the program, as long as the object of the class or a derived class instance exists.
 
 ## Examples
 ```
-class ClassName {
-private:
-    // Private attributes (not directly accessible outside the class)
-    int attribute1;
+#include <iostream>
+using namespace std;
 
+class Person {
 public:
-    // Constructor to initialize objects
-    ClassName(int value) {
-        attribute1 = value;
-    }
+    string name;  // Public member
+    int age;      // Public member
 
-    // Public method to access or modify attributes
-    void display() {
-        cout << "Attribute1: " << attribute1 << endl;
+    void introduce() {  // Public method
+        cout << "Hi, I am " << name << " and I am " << age << " years old." << endl;
     }
 };
+
+int main() {
+    Person person;
+    person.name = "Alice";  // Directly accessing public members
+    person.age = 25;
+
+    person.introduce();     // Calling a public method
+
+    return 0;
+}
 
 ```
